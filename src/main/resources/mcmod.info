@@ -1,0 +1,9 @@
+[{
+  "modid": "gtmorewires",
+  "name": "GregTech More Wires",
+  "description": "Adds 32x and 64x wires and cables to GregTech CE Unofficial.",
+  "version": "1.0.0",
+  "mcversion": "1.12.2",
+  "authorList": [],
+  "dependencies": ["gregtech", "mixinbooter"]
+}]

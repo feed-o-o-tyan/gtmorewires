@@ -1,0 +1,18 @@
+{
+  "package": "gtmorewires.mixins",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_8",
+  "required": true,
+  "mixins": [
+    "InsulationAccessor",
+    "InsulationMixin"
+  ],
+  "client": [
+    "CableRendererMixin"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

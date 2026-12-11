@@ -1,0 +1,61 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'eclipse'
+
+version = '1.0.0'
+group = 'gtmorewires'
+archivesBaseName = 'gtmorewires-1.12.2'
+
+sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
+compileJava.options.encoding = 'UTF-8'
+
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
+
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
+        }
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'debug'
+        }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
+
+    // Put these jars (the same ones you use in your mods folder) into ./libs :
+    //   - gregtech-1.12.2-2.8.10-beta.jar   (GregTech CE Unofficial)
+    //   - mixinbooter-*.jar                 (MixinBooter: provides Mixin + ILateMixinLoader)
+    //   - codechickenlib-*.jar              (needed so GTCEu classes resolve)
+    // They are compile-only: nothing from them is bundled into gtmorewires.
+    // This mod only calls GTCEu's own (non-Minecraft) members and all mixins use remap = false,
+    // so the release jars can be used as-is without deobfuscation.
+    compileOnly fileTree(dir: 'libs', include: '*.jar')
+}
+
+jar {
+    manifest {
+        attributes([
+            "Specification-Title": "gtmorewires",
+            "Specification-Version": "1",
+            "Implementation-Title": project.name,
+            "Implementation-Version": "${version}",
+            "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+jar.finalizedBy('reobfJar')
